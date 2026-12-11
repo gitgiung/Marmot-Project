@@ -1,17 +1,35 @@
 # 마멋 Blender 작업 인수인계
 
-갱신일 2026-12-10 · 작업 저장소 `C:\Users\User\Documents\GitHub\Marmot-Project`
+갱신일 2026-12-11 · 작업 저장소 `C:\Users\User\Documents\GitHub\Marmot-Project`
+
+## 2026-12-11 히말라야 마멋 기립 자세
+
+오늘의 기립 자세 작업은 [Himalayan_Marmot_SourceLOD0_CharcoalCheeks.blend](../Blender/Himalayan_Marmot_SourceLOD0_CharcoalCheeks.blend)에서 이어간다. Blender 5.3.1에서 열면 `Scene`의 `ARM_Marmot`에 `AN_Marmot_Sentry`가 연결되어 있고, 1프레임에서 시작한다. 재생 범위는 1~97프레임이다.
+
+| 부위 | 최종 반영 내용 |
+| --- | --- |
+| 턱 밑과 가슴 | 히말라야 마멋 사진을 기준으로 턱 밑의 깊은 접힘을 줄이고 가슴까지 둥글게 이어지도록 다듬었다. `SM_Himalayan`의 `Upright Throat and Chest` 및 좌우 회전용 쉐이프 키를 사용한다. |
+| 옆구리 털과 겨드랑이 | 털 길이를 대조한 결과, 기립할 때 털 한 올의 길이는 그대로였다. 몸체 표면이 접히며 털이 긴 띠처럼 모여 보였다. `Upright Flank and Underarm` 쉐이프 키로 기립 시 옆구리와 겨드랑이 표면을 다듬었다. |
+| 팔과 앞발 | 팔꿈치를 몸통 앞으로 옮겨 아래팔이 묻히는 모습을 줄였다. 마지막 조정에서 어깨와 팔꿈치 위치를 유지하며 손목을 약 26mm 더 내렸고, 앞발 끝이 가슴 앞에서 아래를 향하도록 돌렸다. 마지막 조정 직전보다 앞발 끝의 전방 돌출은 약 21~26mm 줄었다. |
+
+`AN_Marmot_Sentry`와 `AN_Marmot_RearUp`의 팔 회전 키를 수정했다. 턱 밑과 옆구리 쉐이프 키는 `root["Upright_Chest"]`로 강도를 조절하고, 턱 밑의 좌우 회전 보정은 `root["Upright_Chest_Turn"]`으로 섞는다. `RearUp`에서는 일어서고 내려오는 구간에 보정이 점진적으로 연결된다.
+
+- 같은 카메라와 조명으로 렌더링할 때는 `Sentry` 1프레임 정면에서 앞발 높이를, 24프레임 사선에서 아래팔과 옆구리를 비교한다. 고개 반대쪽 회전은 73프레임, 기립 전환은 `RearUp` 15·55프레임에서 확인했다.
+- 최종 저장본을 다시 열어 `Sentry` 1·24·49·73·97프레임에서 손목 높이와 앞발 끝 위치를 측정했다. `RearUp` 1~69프레임에서 몸체 메시의 바닥 최저점은 약 −2.83mm였다. 보행·눕기와 `RearUp` 시작·종료의 표본 프레임에서 몸체와 털을 대조했다.
+- 오늘 수정분은 Blender에서 검증했다. 기존 게임용 FBX에는 반영하지 않았으며, Unity 임포트와 재생은 미검증이다.
+
+최종 저장본 SHA-256은 `9904F83A2E59158C61C75CF0BEA200A8D05A45F56FEC277A575363EFF174C2DA`이다.
 
 ## 히말라야 마멋 작업 시작 지점
 
-게임용 히말라야 마멋 작업은 [Himalayan_Marmot_SourceLOD0.blend](../Blender/Himalayan_Marmot_SourceLOD0.blend)에서 이어간다. Blender 5.3.1에서 열면 `Scene`의 `ARM_Marmot`에 `AN_Marmot_Walk_Contact`가 설정되어 있으며 시작 위치는 1프레임이다.
+기존 게임용 히말라야 마멋 작업의 기준 파일은 [Himalayan_Marmot_SourceLOD0.blend](../Blender/Himalayan_Marmot_SourceLOD0.blend)이다. Blender 5.3.1에서 열면 `Scene`의 `ARM_Marmot`에 `AN_Marmot_Walk_Contact`가 설정되어 있으며 시작 위치는 1프레임이다.
 
 | 파일 | 역할 |
 | --- | --- |
 | [Himalayan_Marmot.blend](../Blender/Himalayan_Marmot.blend) | 4,808,758삼각형의 고해상도 원본. 몸체 표면과 4K 베이크의 원본이다. |
 | [Himalayan_Marmot_Rigged.blend](../Blender/Himalayan_Marmot_Rigged.blend) | 기존 히말라야 마멋 리깅본. 골격 77개, 제약, 기존 액션 19개와 기준 자세의 출처다. 두 입력은 보존용이다. |
 | [Himalayan_Marmot_Game.blend](../Blender/Himalayan_Marmot_Game.blend) | 리깅본의 몸체를 기반으로 먼저 만든 29,120삼각형 비교본. 기존 리깅 형태와 일부 표면 결함을 이어받았다. Solid 뷰포트가 Normal 맵을 색상으로 표시하던 문제는 Base Color를 활성 이미지로 지정해 고쳤다. [초기 게임용 파일 검증 기록](HIMALAYAN_GAME_VALIDATION.md) |
-| [Himalayan_Marmot_SourceLOD0.blend](../Blender/Himalayan_Marmot_SourceLOD0.blend) | 고해상도 원본에서 직접 재제작한 현재 작업본. 몸체 25,396삼각형, 캐릭터 전체 27,728삼각형이다. 4K 아틀라스와 먹이·구강 검증 장면이 들어 있다. |
+| [Himalayan_Marmot_SourceLOD0.blend](../Blender/Himalayan_Marmot_SourceLOD0.blend) | 고해상도 원본에서 직접 재제작한 게임용 기본 작업본. 몸체 25,396삼각형, 캐릭터 전체 27,728삼각형이다. 4K 아틀라스와 먹이·구강 검증 장면이 들어 있다. |
 | [Himalayan_Marmot_SourceLOD0.fbx](../Model/Himalayan_Marmot_SourceLOD0/Himalayan_Marmot_SourceLOD0.fbx) | 현재 게임용 내보내기 파일. Blender로 재가져와 27,728삼각형, 본 77개, 캐릭터 테이크 17개를 확인했다. [4K Base Color](../Model/Himalayan_Marmot_SourceLOD0/Himalayan_Marmot_SourceLOD0_BaseColor.png) · [4K Tangent Normal](../Model/Himalayan_Marmot_SourceLOD0/Himalayan_Marmot_SourceLOD0_Normal.png) · [4K Roughness](../Model/Himalayan_Marmot_SourceLOD0/Himalayan_Marmot_SourceLOD0_Roughness.png) |
 
 ### 원본 기반 LOD0에서 변경한 내용
